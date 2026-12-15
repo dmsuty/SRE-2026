@@ -1,0 +1,42 @@
+deployment "hello" successfully rolled out
+2026-12-15T14:46:10Z
+NAME                    READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+hello-c894f5867-hshnh   1/1     Running   0          21s   10.244.0.13   minikube   <none>           <none>
+hello-c894f5867-zmtnb   1/1     Running   0          64s   10.244.0.11   minikube   <none>           <none>
+NAME    READY   UP-TO-DATE   AVAILABLE   AGE
+hello   2/2     2            2           64s
+hello-c894f5867-zmtnb ready=true
+hello-c894f5867-hshnh ready=true
+2026-12-15T14:46:14Z POST unready hello-c894f5867-hshnh
+b'ok\n'
+pod/hello-c894f5867-hshnh condition met
+2026-12-15T14:46:17Z
+NAME                    READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+hello-c894f5867-hshnh   0/1     Running   0          28s   10.244.0.13   minikube   <none>           <none>
+hello-c894f5867-zmtnb   1/1     Running   0          71s   10.244.0.11   minikube   <none>           <none>
+NAME    READY   UP-TO-DATE   AVAILABLE   AGE
+hello   1/2     2            1           71s
+hello-c894f5867-zmtnb ready=true
+hello-c894f5867-hshnh ready=false
+2026-12-15T14:46:25Z POST ready-on hello-c894f5867-hshnh
+b'ok\n'
+pod/hello-c894f5867-hshnh condition met
+2026-12-15T14:46:27Z
+NAME                    READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+hello-c894f5867-hshnh   1/1     Running   0          38s   10.244.0.13   minikube   <none>           <none>
+hello-c894f5867-zmtnb   1/1     Running   0          81s   10.244.0.11   minikube   <none>           <none>
+NAME    READY   UP-TO-DATE   AVAILABLE   AGE
+hello   2/2     2            1           81s
+hello-c894f5867-zmtnb ready=true
+hello-c894f5867-hshnh ready=true
+2026-12-15T14:46:35Z
+NAME                    READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+hello-c894f5867-hshnh   1/1     Running   0          47s   10.244.0.13   minikube   <none>           <none>
+hello-c894f5867-zmtnb   1/1     Running   0          90s   10.244.0.11   minikube   <none>           <none>
+NAME    READY   UP-TO-DATE   AVAILABLE   AGE
+hello   2/2     2            2           90s
+hello-c894f5867-zmtnb ready=true
+hello-c894f5867-hshnh ready=true
+total 375
+200 v1 hello-c894f5867-hshnh 110
+200 v1 hello-c894f5867-zmtnb 265
