@@ -1,0 +1,42 @@
+deployment "hello" successfully rolled out
+2026-12-16T19:27:02Z
+NAME                    READY   STATUS    RESTARTS   AGE    IP             NODE       NOMINATED NODE   READINESS GATES
+hello-b9d8987f7-gc8kx   1/1     Running   0          81s    10.244.0.148   minikube   <none>           <none>
+hello-b9d8987f7-r9wft   1/1     Running   0          7m9s   10.244.0.147   minikube   <none>           <none>
+NAME    READY   UP-TO-DATE   AVAILABLE   AGE
+hello   2/2     2            2           28h
+hello-b9d8987f7-r9wft ready=true
+hello-b9d8987f7-gc8kx ready=true
+2026-12-16T19:27:06Z POST unready hello-b9d8987f7-gc8kx
+b'ok\n'
+pod/hello-b9d8987f7-gc8kx condition met
+2026-12-16T19:27:07Z
+NAME                    READY   STATUS    RESTARTS   AGE     IP             NODE       NOMINATED NODE   READINESS GATES
+hello-b9d8987f7-gc8kx   0/1     Running   0          86s     10.244.0.148   minikube   <none>           <none>
+hello-b9d8987f7-r9wft   1/1     Running   0          7m14s   10.244.0.147   minikube   <none>           <none>
+NAME    READY   UP-TO-DATE   AVAILABLE   AGE
+hello   1/2     2            1           28h
+hello-b9d8987f7-r9wft ready=true
+hello-b9d8987f7-gc8kx ready=false
+2026-12-16T19:27:15Z POST ready-on hello-b9d8987f7-gc8kx
+b'ok\n'
+pod/hello-b9d8987f7-gc8kx condition met
+2026-12-16T19:27:17Z
+NAME                    READY   STATUS    RESTARTS   AGE     IP             NODE       NOMINATED NODE   READINESS GATES
+hello-b9d8987f7-gc8kx   1/1     Running   0          96s     10.244.0.148   minikube   <none>           <none>
+hello-b9d8987f7-r9wft   1/1     Running   0          7m24s   10.244.0.147   minikube   <none>           <none>
+NAME    READY   UP-TO-DATE   AVAILABLE   AGE
+hello   2/2     2            1           28h
+hello-b9d8987f7-r9wft ready=true
+hello-b9d8987f7-gc8kx ready=true
+2026-12-16T19:27:27Z
+NAME                    READY   STATUS    RESTARTS   AGE     IP             NODE       NOMINATED NODE   READINESS GATES
+hello-b9d8987f7-gc8kx   1/1     Running   0          106s    10.244.0.148   minikube   <none>           <none>
+hello-b9d8987f7-r9wft   1/1     Running   0          7m34s   10.244.0.147   minikube   <none>           <none>
+NAME    READY   UP-TO-DATE   AVAILABLE   AGE
+hello   2/2     2            2           28h
+hello-b9d8987f7-r9wft ready=true
+hello-b9d8987f7-gc8kx ready=true
+total 375
+200 v1 hello-b9d8987f7-r9wft 255
+200 v1 hello-b9d8987f7-gc8kx 120
