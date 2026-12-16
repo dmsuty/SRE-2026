@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-mkdir -p evidence
+logs=$(mktemp -d)
 k() { kubectl --context minikube -n sre-hw1 "$@"; }
 stamp() { date -u '+%Y-%m-%dT%H:%M:%SZ'; }
 snapshot() {
@@ -18,10 +18,10 @@ experiment() {
   k rollout status deployment/hello --timeout=60s
   pod=$(k get pod -l app=hello -o jsonpath='{.items[0].metadata.name}')
   snapshot
-  k exec -i load -- python -u - 25 < load/load.py | tee "evidence/$1.csv" >&2 &
+  k exec -i load -- python -u - 25 < load/load.py | tee "$logs/$1.csv" | awk -F, 'NR%15==2 || (NR>1 && $2!=200) {print; fflush()}' >&2 &
   pid=$!
   sleep 4
-  test "$(wc -l < "evidence/$1.csv")" -gt 15
+  test "$(wc -l < "$logs/$1.csv")" -gt 15
   case "$1" in
     deletion)
       echo "$(stamp) delete $pod"
@@ -50,8 +50,13 @@ experiment() {
   snapshot
   wait "$pid"
   snapshot
-  awk -F, 'NR>1 {n[$2" "$3" "$4]++} END {print "total",NR-1; for(i in n) print i,n[i]}' "evidence/$1.csv"
+  awk -F, 'NR>1 {n[$2" "$3" "$4]++} END {print "total",NR-1; for(i in n) print i,n[i]}' "$logs/$1.csv"
 }
 for scenario in deletion readiness rollout; do
-  experiment "$scenario" | tee "evidence/$scenario.log"
+  experiment "$scenario" | tee "$logs/$scenario.log"
 done
+
+for file in "$logs"/*.csv; do
+  awk -F, 'NR>1 && $2!=200 {errors++} END {n=split(FILENAME, parts, "/"); print parts[n], "requests", NR-1, "errors", errors+0}' "$file"
+done
+echo "Логи в $logs"
