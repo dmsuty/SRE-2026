@@ -1,0 +1,14 @@
+deployment "greeting" successfully rolled out
+greeting-58754df9bb-x8hmg uid=a4cba70f-84e4-4b0d-8754-45dd787d6ee7 restarts=0 container=docker://87656193197b4b4340f45262f37c47b4195123b6462a406de2748625958e312b image=sre-hw2:71f531907d9e27d2411df238824a63b7860b8f01
+/message 200 hello
+/feature/status 200 {"new-greeting": false}
+/admin/feature?enabled=true 200 {"new-greeting": true}
+/message 200 Hello, SRE!
+/feature/status 200 {"new-greeting": true}
+/admin/feature?enabled=false 200 {"new-greeting": false}
+/message 200 hello
+/feature/status 200 {"new-greeting": false}
+/admin/feature?enabled=invalid 400 expected enabled=true or enabled=false
+/message 200 hello
+greeting-58754df9bb-x8hmg uid=a4cba70f-84e4-4b0d-8754-45dd787d6ee7 restarts=0 container=docker://87656193197b4b4340f45262f37c47b4195123b6462a406de2748625958e312b image=sre-hw2:71f531907d9e27d2411df238824a63b7860b8f01
+Same Pod and container, restart count unchanged

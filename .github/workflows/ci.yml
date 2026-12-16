@@ -1,0 +1,19 @@
+name: HW2
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: homework/hw2/app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest -v
+      - run: docker build --build-arg VERSION="$GITHUB_SHA" -t "sre-hw2:$GITHUB_SHA" .
