@@ -1,43 +1,44 @@
 deployment "hello" successfully rolled out
-2026-12-15T14:45:45Z
-NAME                    READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
-hello-c894f5867-49tz5   1/1     Running   0          39s   10.244.0.10   minikube   <none>           <none>
-hello-c894f5867-zmtnb   1/1     Running   0          39s   10.244.0.11   minikube   <none>           <none>
+2026-12-16T19:25:37Z
+NAME                    READY   STATUS    RESTARTS   AGE     IP             NODE       NOMINATED NODE   READINESS GATES
+hello-b9d8987f7-q2zzq   1/1     Running   0          5m50s   10.244.0.146   minikube   <none>           <none>
+hello-b9d8987f7-r9wft   1/1     Running   0          5m44s   10.244.0.147   minikube   <none>           <none>
 NAME    READY   UP-TO-DATE   AVAILABLE   AGE
-hello   2/2     2            2           39s
-hello-c894f5867-49tz5 ready=true
-hello-c894f5867-zmtnb ready=true
-2026-12-15T14:45:49Z delete hello-c894f5867-49tz5
-pod "hello-c894f5867-49tz5" deleted from sre-hw1 namespace
-2026-12-15T14:45:49Z
-NAME                    READY   STATUS              RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
-hello-c894f5867-49tz5   1/1     Terminating         0          43s   10.244.0.10   minikube   <none>           <none>
-hello-c894f5867-hshnh   0/1     ContainerCreating   0          0s    <none>        minikube   <none>           <none>
-hello-c894f5867-zmtnb   1/1     Running             0          43s   10.244.0.11   minikube   <none>           <none>
+hello   2/2     2            2           28h
+hello-b9d8987f7-q2zzq ready=true
+hello-b9d8987f7-r9wft ready=true
+2026-12-16T19:25:41Z delete hello-b9d8987f7-q2zzq
+pod "hello-b9d8987f7-q2zzq" deleted from sre-hw1 namespace
+2026-12-16T19:25:41Z
+NAME                    READY   STATUS              RESTARTS   AGE     IP             NODE       NOMINATED NODE   READINESS GATES
+hello-b9d8987f7-gc8kx   0/1     ContainerCreating   0          0s      <none>         minikube   <none>           <none>
+hello-b9d8987f7-q2zzq   1/1     Terminating         0          5m54s   10.244.0.146   minikube   <none>           <none>
+hello-b9d8987f7-r9wft   1/1     Running             0          5m48s   10.244.0.147   minikube   <none>           <none>
 NAME    READY   UP-TO-DATE   AVAILABLE   AGE
-hello   1/2     2            1           43s
-hello-c894f5867-49tz5 ready=false
-hello-c894f5867-zmtnb ready=true
+hello   1/2     2            1           28h
+hello-b9d8987f7-q2zzq ready=false
+hello-b9d8987f7-r9wft ready=true
 Waiting for deployment "hello" rollout to finish: 1 of 2 updated replicas are available...
 Waiting for deployment "hello" rollout to finish: 1 of 2 updated replicas are available...
 deployment "hello" successfully rolled out
-2026-12-15T14:45:57Z
-NAME                    READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
-hello-c894f5867-hshnh   1/1     Running   0          8s    10.244.0.13   minikube   <none>           <none>
-hello-c894f5867-zmtnb   1/1     Running   0          51s   10.244.0.11   minikube   <none>           <none>
+2026-12-16T19:25:47Z
+NAME                    READY   STATUS      RESTARTS   AGE     IP             NODE       NOMINATED NODE   READINESS GATES
+hello-b9d8987f7-gc8kx   1/1     Running     0          6s      10.244.0.148   minikube   <none>           <none>
+hello-b9d8987f7-q2zzq   0/1     Completed   0          6m      10.244.0.146   minikube   <none>           <none>
+hello-b9d8987f7-r9wft   1/1     Running     0          5m54s   10.244.0.147   minikube   <none>           <none>
 NAME    READY   UP-TO-DATE   AVAILABLE   AGE
-hello   2/2     2            2           51s
-hello-c894f5867-zmtnb ready=true
-hello-c894f5867-hshnh ready=true
-2026-12-15T14:46:10Z
-NAME                    READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
-hello-c894f5867-hshnh   1/1     Running   0          21s   10.244.0.13   minikube   <none>           <none>
-hello-c894f5867-zmtnb   1/1     Running   0          64s   10.244.0.11   minikube   <none>           <none>
+hello   2/2     2            2           28h
+hello-b9d8987f7-r9wft ready=true
+hello-b9d8987f7-gc8kx ready=true
+2026-12-16T19:26:02Z
+NAME                    READY   STATUS    RESTARTS   AGE    IP             NODE       NOMINATED NODE   READINESS GATES
+hello-b9d8987f7-gc8kx   1/1     Running   0          21s    10.244.0.148   minikube   <none>           <none>
+hello-b9d8987f7-r9wft   1/1     Running   0          6m9s   10.244.0.147   minikube   <none>           <none>
 NAME    READY   UP-TO-DATE   AVAILABLE   AGE
-hello   2/2     2            2           64s
-hello-c894f5867-zmtnb ready=true
-hello-c894f5867-hshnh ready=true
+hello   2/2     2            2           28h
+hello-b9d8987f7-r9wft ready=true
+hello-b9d8987f7-gc8kx ready=true
 total 375
-200 v1 hello-c894f5867-49tz5 30
-200 v1 hello-c894f5867-hshnh 120
-200 v1 hello-c894f5867-zmtnb 225
+200 v1 hello-b9d8987f7-r9wft 208
+200 v1 hello-b9d8987f7-gc8kx 139
+200 v1 hello-b9d8987f7-q2zzq 28

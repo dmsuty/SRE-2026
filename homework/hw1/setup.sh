@@ -2,8 +2,12 @@
 set -e
 cd "$(dirname "$0")"
 
-minikube start -p minikube --driver=docker
+if ! minikube -p minikube status --format='{{.Host}}' | grep -qx Running; then
+  minikube start -p minikube --driver=docker
+fi
 k() { kubectl --context minikube -n sre-hw1 "$@"; }
+
+kubectl --context minikube -n kube-system wait --for=condition=Ready pod -l component=kube-controller-manager --timeout=120s
 
 for v in v1 v2; do
   docker build --build-arg VERSION="$v" -t "sre-hello:$v" app
